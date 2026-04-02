@@ -1,0 +1,15 @@
+/ip firewall filter
+
+# INPUT
+add chain=input connection-state=established,related action=accept
+add chain=input connection-state=invalid action=drop
+
+# FORWARD (WAJIB URUTAN INI)
+add chain=forward connection-state=established,related action=accept
+add chain=forward connection-state=invalid action=drop
+
+# Anti abuse (PPPoE)
+add chain=forward protocol=tcp connection-state=new connection-limit=500,32 action=drop
+
+# Blok SMTP keluar (anti spam)
+add chain=forward protocol=tcp dst-port=25,587,465 action=drop
